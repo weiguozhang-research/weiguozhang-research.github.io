@@ -1,0 +1,98 @@
+// Profile content shared by the homepage and the alternative layouts.
+const profile = {
+  email: "weiguo.zhang@sydney.edu.au",
+  name: "Weiguo Zhang",
+  role: "PhD Candidate",
+  school: "School of Biomedical Engineering",
+  faculty: "Faculty of Engineering",
+  centre: "Brain and Mind Centre",
+  university: "The University of Sydney",
+  city: "Sydney, Australia",
+  about: [
+    "I’m a third-year PhD candidate at the University of Sydney, affiliated with the School of Biomedical Engineering, Faculty of Engineering, and the Brain and Mind Centre, under the supervision of <strong>A/Prof Andre Kyme and Prof Alistair McEwan</strong>.",
+    "My PhD research focuses on real-time head motion tracking and prospective motion correction in brain MRI, with the aim of improving image quality and enabling awake MRI examinations for children with cerebral palsy.",
+    "My broader research interests lie at the intersection of artificial intelligence, computer vision, medical imaging, and digital medicine. I am particularly interested in medical image computing, computational imaging, multimodal foundation models, and image-guided interventions, as well as emerging biomedical technologies such as digital twins and brain–computer interfaces."
+  ],
+  interests: [
+    {icon:"Cpu", title:"Artificial Intelligence",
+     summary:"Computer Vision, Multimodal Learning, Vision-Language Models, and Foundation Models."},
+    {icon:"Layers", title:"Medical Imaging",
+     summary:"Medical Image Computing, Computational Imaging, and Image-Guided Interventions."},
+    {icon:"Brain", title:"Emerging Biomedical Technologies",
+     summary:"Digital Medicine, Digital Twins, and Brain–Computer Interfaces."}
+  ],
+  education: [
+    ["2025–Present","PhD in Biomedical Engineering","The University of Sydney"],
+    ["2021–2022","Master’s in Medical Robotics and Image Guided Intervention","Imperial College London"],
+    ["2016–2020","Master’s in Biomedical Engineering","Southeast University"],
+    ["2012–2016","Bachelor’s in Bioengineering","Nanjing Agricultural University"]
+  ],
+  positions: [
+    ["2026–Present","Assistant Research Fellow","Department of Neurosurgery, Qilu Hospital of Shandong University"],
+    ["2025–2026","Research Intern","ByteDance"],
+    ["2020–2025","Research Scientist","Invisible Healthcare"]
+  ],
+  teaching: [
+    ["Jul 2026–Present","PhD Teaching Fellow","School of Biomedical Engineering, The University of Sydney"],
+    ["Spring 2017","Teaching Assistant, Health Informatics","Undergraduate course, Southeast University"],
+    ["Autumn 2016","Teaching Assistant, Foundation of Nano-Biology & Medicine","Postgraduate course, Southeast University"]
+  ],
+  funding: [
+    ["Jun 2026","Additional funding from the Cerebral Palsy Alliance (CPA) Research Foundation","A$11,600"],
+    ["May 2026","James N. Kirby Foundation Small Grant","A$15,000"],
+    ["Dec 2025","Brain Australia Grant-in-Aid of Medical Research","A$20,000"],
+    ["Jul 2024","University of Sydney Postgraduate Research Scholarship in Motion-Compensated Neuroimaging","RTP level"],
+    ["Dec 2023","Cerebral Palsy Alliance Research Foundation PhD Research Grant","A$105,000"],
+    ["Oct 2021","Imperial College London Postgraduate Entrance Scholarship","£9,000"],
+    ["Nov 2018","Southeast University First-Class Academic Scholarship for Graduate Students"]
+  ]
+};
+
+// A preprint year is the year listed on the CV. Submission venues are targets, not publication records.
+const papers = [
+ {type:"preprint", year:2027, key:"zhangAmber",
+  title:"AMBER: Accurate memory-based estimation of rigid head motion for prospective motion correction in brain MRI",
+  authors:"Weiguo Zhang, David Henry, Andre Kyme",
+  venue:"arXiv preprint"},
+ {type:"submitted", key:"zhangStereo",
+  title:"High-Rate and high accuracy stereo-optical head motion tracking for prospective motion correction in brain MRI",
+  authors:"Weiguo Zhang, Andre Kyme",
+  venue:"IEEE International Symposium on Biomedical Imaging (ISBI) 2027"},
+ {type:"submitted", key:"zhangCardiomyocytes",
+  title:"Iron Oxide Nanoparticles-Mediated Hypoxic-Ischemic Cardiomyocytes Preconditioning via Calcium Signaling Pathway",
+  authors:"Weiguo Zhang, Yan Wang, Haojie Shi, Qiwei Wang, Bo Chenu",
+  venue:"Biomaterials Science"},
+ {type:"journal", year:2026, accepted:true, key:"zhangMotion",
+  title:"Motion artefact compensation in MRI for paediatric neurodevelopmental studies: a systematic review",
+  authors:"Weiguo Zhang, Petra Karlsson, Sheryl Foster, Shekeeb Mohammad, Andre Kyme",
+  venue:"npj Digital Medicine", note:"Accepted November 2026"},
+ {type:"conference", year:2022, key:"zhangMixedReality",
+  title:"Mixed reality visualisation for surgical guidance",
+  authors:"Weiguo Zhang, Joseph Davids, Stamatia Giannarou",
+  venue:"Hamlyn Symposium on Medical Robotics", location:"London, UK"},
+ {type:"journal", year:2019, key:"liThermometry",
+  title:"Wireless Thermometry for Real-Time Temperature Recording on Thousand-Cell Level",
+  authors:"Can Li, Jianfei Sun, Qiwei Wang, Weiguo Zhang, Ning Gu",
+  venue:"IEEE Transactions on Biomedical Engineering",volume:66,issue:1,pages:"23–29",
+  doi:"10.1109/TBME.2018.2836949",note:"First published online in 2018"},
+ {type:"conference", year:2019, key:"zhangProteomics",
+  title:"Proteomics study of the protective effect of IONPs on the myocardial ischemic injury",
+  authors:"Weiguo Zhang, Zhigang Sui, Bo Chen, Haojie Shi, Sen Yan, Miao Zhang, Xiangqing Kong, Lihua Zhang, Ning Gu",
+  venue:"8th National Biology and Medical Nanotechnology Doctoral Forum",location:"Nanjing, China"},
+ {type:"conference", year:2018, key:"heThermocouple",
+  title:"Thermometry in a single cell by thermocouple probes",
+  authors:"Weinan He, Sheng Yang, Weiguo Zhang, Can Li, Ning Gu",
+  venue:"Academic Annual Conference of the Chinese Vacuum Society",location:"Changchun, China"},
+ {type:"conference", year:2018, key:"zhangNanoparticles",
+  title:"Explored the cell biological effects of iron oxide nanoparticles using bioinformatics",
+  authors:"Weiguo Zhang, Bo Chen, Ning Gu",
+  venue:"7th National Biology and Medical Nanotechnology Doctoral Forum",location:"Xi’an, China"},
+ {type:"conference", year:2018, key:"heSingle",
+  title:"Single-cell temperature measurement technology based on the micro-nano thermocouple",
+  authors:"Weinan He, Sheng Yang, Weiguo Zhang, Ning Gu",
+  venue:"1st International Symposium on Cell Bioinformatics",location:"Nanjing, China"},
+ {type:"journal", year:2017, key:"yeMagnetic",
+  title:"Recent progress in magnetic labeling for stem cell",
+  authors:"Dewen Ye, Qiwei Wang, Weiguo Zhang, Jianfei Sun, Ning Gu",
+  venue:"Chinese Science Bulletin",volume:62,issue:20,pages:"2301–2311",doi:"10.1360/N972017-00458"}
+];

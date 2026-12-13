@@ -1,0 +1,207 @@
+'use strict';
+const host = document.querySelector('#site');
+function logo(width=46) {
+  return `<img class="mark" alt="" src="mark-wz.svg" width="${width}" height="${Math.round(width*.81)}">`;
+}
+const icon = (name, size=20) => `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyphs[name]}</svg>`;
+const labels = {about:'About', research:'Research', publications:'Publications', experience:'Experience', teaching:'Teaching', funding:'Funding'};
+const filters = {all:'All', journal:'Journals', conference:'Conferences', preprint:'Preprints', submitted:'Submitted'};
+let filter='all';
+
+function header() {
+  const order=Object.keys(labels);
+  return `<a class="skip" href="#main">Skip to content</a>
+    <header><div class="wrap top">
+      <a class="brand" href="#home">${logo()}${profile.name}</a>
+      <nav aria-label="Sections" id="nav">
+        ${order.map(key=>`<a href="#${key}">${labels[key]}</a>`).join('')}
+      </nav>
+      <div class="tools">
+        <button class="burger" data-action="menu" aria-controls="nav" aria-label="Menu" aria-expanded="false">${icon('Menu',23)}</button>
+      </div>
+    </div></header>`;
+}
+function portrait(){
+  return `<div class="photo"><img class="portrait" alt="${profile.name}" src="portrait-4.webp" fetchpriority="high"></div>`;
+}
+function identity() {
+  return `<div class="identity">
+    <h1>${profile.name}</h1>
+    <p class="role">${profile.role}</p>
+    <p class="affiliation">${profile.school}<br>${profile.faculty}<br>${profile.university}</p>
+    <p class="centre"><span>Research affiliation</span>${profile.centre}</p>
+  </div>`;
+}
+function actions(){
+  return `<div class="actions">
+    <a class="btn email" href="mailto:${profile.email}" title="${profile.email}">${icon('Mail',19)}Email me</a>
+  </div>`;
+}
+function hero(){
+  const locationText=`<p class="location">${icon('MapPin',17)} ${profile.city}</p>`;
+  return `<aside><div class="sticky">${portrait()}${identity()}<div class="contact">${locationText}${actions()}</div></div></aside>`;
+}
+function bio() {
+  return `<section class="bio" id="about">
+    <h2>About me</h2>
+    <div class="prose">
+    <div>${profile.about.map(p=>`<p>${p}</p>`).join('')}</div></div>
+  </section>`;
+}
+function research(){
+  return `<section id="research" class="research"><h2>Research Interests</h2>
+    <ul class="topics">${profile.interests.map(item=>`<li>
+      <span class="topic-icon">${icon(item.icon,26)}</span>
+      <p><strong>${item.title}:</strong> ${item.summary}</p>
+    </li>`).join('')}</ul></section>`;
+}
+function publications(){
+  return `<section class="pubs" id="publications">
+    <div class="section-top"><h2>Publications</h2>
+    <div class="filters" role="group" aria-label="Publication type">
+      ${Object.entries(filters).map(([key,label])=>`<button data-filter="${key}" aria-pressed="${filter===key}">${label}</button>`).join('')}
+    </div></div>
+    <div id="papers" aria-live="polite"></div>
+  </section>`;
+}
+function paperRows(){
+  const list=papers.filter(p=>filter==='all'||filter===p.type);
+  document.getElementById('papers').innerHTML=list.map(p=>{
+    const submitted=p.type==='submitted';
+    const preprint=p.type==='preprint';
+    const date=submitted?'Submitted':preprint?'Preprint':p.year;
+    const outlet=submitted?`<em>${p.venue}</em>`:preprint?`<em>${p.venue}</em>, ${p.year}`:
+      `<em>${p.venue}</em>${p.volume?`, ${p.volume}(${p.issue}), ${p.pages}`:''}${p.location?', '+p.location:''}`;
+    return `<article data-type="${p.type}">
+      <div class="year${submitted||preprint?' status':''}">${date}</div>
+      <div class="citation">
+        <h3>${p.title}</h3>
+        <p class="authors">${p.authors.replace('Weiguo Zhang','<b>Weiguo Zhang</b>')}</p>
+        <p class="venue">${outlet}${p.note?` <span class="note ${p.accepted?'accepted':''}">${p.note}</span>`:''}</p>
+      </div>
+      <div class="paper-tools">
+        ${p.doi?`<a href="https://doi.org/${p.doi}" target="_blank" rel="noopener noreferrer" aria-label="DOI ${p.doi}">${icon('Link',15)} DOI</a>`:''}
+        <button data-cite="${p.key}" aria-haspopup="dialog">${icon('Quote',15)} Cite</button>
+      </div></article>`;
+  }).join('');
+}
+function historyBlock(){
+  const items=kind=>`<ul>${profile[kind].map(([date,title,place])=>`<li>
+    <div class="dates">${date}</div>
+    <div><h4>${title}</h4><p>${place}</p></div></li>`).join('')}</ul>`;
+  return `<section class="history" id="experience">
+    <h2>Education &amp; experience</h2>
+    <div class="track"><div><h3>${icon('GraduationCap',23)}Education</h3>${items('education')}</div>
+    <div><h3>${icon('BriefcaseBusiness',21)}Appointments</h3>${items('positions')}</div></div>
+    </section>
+    <section class="history" id="teaching"><h2>Teaching</h2>${items('teaching')}</section>
+    <section class="history" id="funding"><h2>Selected funding &amp; awards</h2>
+      <ul>${profile.funding.map(([date,award,value])=>`<li>
+        <span class="dates">${date}</span>
+        <h3>${award}</h3>
+        ${value?`<span class="amount">${value}</span>`:''}</li>`).join('')}
+      </ul>
+    </section>`;
+}
+function render(){
+  const overview=`<div class="overview">${bio()}${research()}</div>`;
+  const middle=overview+publications();
+  host.innerHTML=`<div id="home"></div>${header()}<main id="main">
+    <div class="wrap body-grid">${hero()}<div>${middle}${historyBlock()}</div></div>
+    </main>
+    <footer><div class="wrap foot">
+      <a class="brand" href="#home">${logo(39)}${profile.name}</a>
+      <a href="mailto:${profile.email}">${icon('Mail',17)} ${profile.email}</a>
+    </div></footer>
+    <dialog aria-labelledby="dialog-title"></dialog>`;
+  paperRows();
+  activeSection();
+}
+
+const modal=()=>document.querySelector('dialog');
+function showDialog(heading,body,cls){
+  closeMenu();
+  const box=modal();
+  box.className=cls;
+  box.innerHTML=`<div class="dialog-inner"><div class="dialog-top"><h2 id="dialog-title">${heading}</h2>
+    <button aria-label="Close" data-action="close">${icon('X',20)}</button></div>${body}</div>`;
+  box.showModal();
+}
+function bibtex(p) {
+  const entryType={journal:'article',conference:'inproceedings',submitted:'unpublished',preprint:'misc'}[p.type];
+  const author=p.authors.split(', ').map(full=>{
+    const names=full.split(' ');
+    return names.pop()+', '+names.join(' ');
+  }).join(' and ');
+  const fields={author,title:'{'+p.title+'}',year:p.year};
+  if(p.type==='preprint') fields.note=p.venue;
+  if(p.type==='submitted') fields.note='Submitted to '+p.venue;
+  if(p.type==='journal') Object.assign(fields,{journal:p.venue,volume:p.volume,number:p.issue,
+    pages:p.pages?.replace('–','--'),doi:p.doi,note:p.accepted?p.note:undefined});
+  if(p.type==='conference') Object.assign(fields,{booktitle:p.venue,address:p.location});
+  return '@'+entryType+'{'+p.key+(p.year||'')+',\n'+Object.entries(fields).filter(([,v])=>v)
+    .map(([k,v])=>'  '+k+' = {'+v+'}').join(',\n')+'\n}';
+}
+function cite(key){
+  const p=papers.find(p=>p.key===key);
+  showDialog('Cite this work',`<h3>${p.title}</h3>
+  <textarea readonly aria-label="BibTeX" spellcheck="false"></textarea>
+  <div class="cite-tools"><a href="data:text/plain;charset=utf-8,${encodeURIComponent(bibtex(p))}" download="${p.key}${p.year||''}.bib">${icon('Download',16)} .bib</a>
+    <button class="btn email" data-action="copy" aria-live="polite">${icon('Copy',16)}Copy BibTeX</button></div>`,'cite-box');
+  modal().querySelector('textarea').value=bibtex(p);
+}
+async function copyCitation(btn){
+  const el=modal().querySelector('textarea');
+  let ok=false;
+  try {await navigator.clipboard.writeText(el.value);ok=true;}
+  catch {el.focus();el.select();try{ok=document.execCommand('copy');}catch {}}
+  btn.innerHTML=ok?icon('Check',17)+'Copied':'Select and copy text';
+}
+function closeMenu(){
+  document.querySelector('header').classList.remove('open');
+  const toggle=document.querySelector('.burger');
+  toggle.setAttribute('aria-expanded','false');
+  toggle.innerHTML=icon('Menu',23);
+}
+function activeSection(){
+  const links=[...document.querySelectorAll('nav a')];
+  let chosen=links[0];
+  const cut=Math.min(innerHeight*.36,230);
+  for(const link of links){
+    if(document.querySelector(link.hash).getBoundingClientRect().top<=cut) chosen=link;
+  }
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-4) chosen=links.at(-1);
+  for(const link of links) {
+    if(link===chosen) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+host.addEventListener('click',e=>{
+  if(e.target===modal()){modal().close();return;}
+  const b=e.target.closest('button');
+  if(!e.target.closest('header')||e.target.closest('a')) closeMenu();
+  if(!b)return;
+  if(b.dataset.filter){
+    filter=b.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    paperRows();return;
+  }
+  if(b.dataset.cite){cite(b.dataset.cite);return;}
+  switch(b.dataset.action){
+    case 'close':modal().close();break;
+    case 'copy':copyCitation(b);break;
+    case 'menu':{
+      const opened=document.querySelector('header').classList.toggle('open');
+      b.setAttribute('aria-expanded',opened);
+      b.innerHTML=icon(opened?'X':'Menu',23);
+      break;
+    }
+  }
+});
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+window.addEventListener('scroll',activeSection,{passive:true});
+render();
+if(location.hash==='#awards') location.replace('#funding');
+if(Object.keys(labels).some(id=>'#'+id===location.hash)){
+  document.querySelector(location.hash).scrollIntoView({behavior:'instant'});
+}
