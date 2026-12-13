@@ -39,13 +39,13 @@ const profile = {
   ],
   // Date, full title, value and short label for narrow screens.
   funding: [
-    ["Jun 2026","Additional funding from the Cerebral Palsy Alliance (CPA) Research Foundation","A$11,600","CPA funding"],
+    ["Jun 2026","Additional funding from the Cerebral Palsy Alliance Research Foundation","A$11,600","Additional funding"],
     ["May 2026","James N. Kirby Foundation Small Grant","A$15,000","Kirby Small Grant"],
-    ["Dec 2025","Brain Australia Grant-in-Aid of Medical Research","A$20,000","Brain Australia Grant"],
-    ["Jul 2024","University of Sydney Postgraduate Research Scholarship in Motion-Compensated Neuroimaging","RTP level","USyd Scholarship"],
-    ["Dec 2023","Cerebral Palsy Alliance Research Foundation PhD Research Grant","A$105,000","CPA PhD Grant"],
-    ["Oct 2021","Imperial College London Postgraduate Entrance Scholarship","£9,000","Imperial Scholarship"],
-    ["Nov 2018","Southeast University First-Class Academic Scholarship for Graduate Students",null,"SEU Academic Scholarship"]
+    ["Dec 2025","Brain Australia Grant-in-Aid of Medical Research","A$20,000","Brain Australia"],
+    ["Jul 2024","University of Sydney Postgraduate Research Scholarship in Motion-Compensated Neuroimaging","RTP level","USyd scholarship"],
+    ["Dec 2023","Cerebral Palsy Alliance Research Foundation PhD Research Grant","A$105,000","PhD grant"],
+    ["Oct 2021","Imperial College London Postgraduate Entrance Scholarship","£9,000","Imperial award"],
+    ["Nov 2018","Southeast University First-Class Academic Scholarship for Graduate Students",null,"SEU scholarship"]
   ]
 };
 

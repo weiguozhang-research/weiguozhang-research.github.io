@@ -104,7 +104,7 @@ function funding(){
   return `<section class="history" id="funding"><h2>Selected funding &amp; awards</h2>
     <ul>${profile.funding.map(([date,award,value,shortName],i)=>`<li>
       <span class="dates">${date}</span>
-      <h3><span>${award}</span><button hidden data-award="${i}" aria-haspopup="dialog" aria-label="View details for ${award}">${shortName||'Award details'}</button></h3>
+      <div class="award-name"><span>${award}</span><button hidden data-award="${i}" aria-haspopup="dialog" aria-label="View details for ${award}">${shortName||'Award details'}</button></div>
       ${value?`<span class="amount">${value}</span>`:''}</li>`).join('')}
     </ul>
   </section>`;
@@ -135,7 +135,7 @@ function render(){
       <a href="mailto:${profile.email}">${icon('Mail',17)} ${profile.email}</a>
     </div></footer>
     <dialog aria-labelledby="dialog-title"></dialog>`;
-  host.querySelectorAll('#funding h3').forEach(el=>awardSizes.observe(el));
+  host.querySelectorAll('#funding .award-name').forEach(el=>awardSizes.observe(el));
   paperRows();
   activeSection();
 }
