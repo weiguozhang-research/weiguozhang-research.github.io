@@ -16,19 +16,19 @@ const profile = {
   "news": [
     {
       "date": "2025-12-11",
-      "text": "My PhD project has been awarded AUD 20,000 in research funding through the Brain Australia."
+      "text": "My PhD project has been awarded AUD 20,000 in research funding through the **Brain Australia**."
     },
     {
       "date": "2026-05-15",
-      "text": "My PhD project has been awarded AUD 15,000 in research funding through the James N. Kirby Foundation Small Grant."
+      "text": "My PhD project has been awarded AUD 15,000 in research funding through the **James N. Kirby Foundation Small Grant**."
     },
     {
       "date": "2026-06-11",
-      "text": "The Cerebral Palsy Research Foundation has approved our request for an additional AUD 11,600 in research funding."
+      "text": "The **Cerebral Palsy Research Foundation** has approved our request for an additional AUD 11,600 in research funding."
     },
     {
       "date": "2026-06-29",
-      "text": "I was appointed as a PhD Teaching Fellow in the Faculty of Engineering at the University of Sydney, commencing on 20 July 2026."
+      "text": "I was appointed as a **PhD Teaching Fellow** in the Faculty of Engineering at the University of Sydney, commencing on 20 July 2026."
     },
     {
       "date": "2026-11-30",
