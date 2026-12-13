@@ -4,7 +4,7 @@ function logo(width=46) {
   return `<img class="mark" alt="" src="mark-wz.svg" width="${width}" height="${Math.round(width*.81)}">`;
 }
 const icon = (name, size=20) => `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyphs[name]}</svg>`;
-const labels = {about:'About', news:'News', research:'Research', publications:'Publications', experience:'Experience', teaching:'Teaching', funding:'Funding'};
+const labels = {about:'About', research:'Research', news:'News', publications:'Publications', experience:'Experience', teaching:'Teaching', funding:'Funding'};
 const filters = {all:'All', journal:'Journals', conference:'Conferences', preprint:'Preprints', submitted:'Submitted'};
 let filter='all';
 
@@ -140,7 +140,7 @@ function showAward(index){
 }
 function render(){
   awardSizes.disconnect();
-  const overview=`<div class="overview">${bio()}${newsBlock()}${research()}</div>`;
+  const overview=`<div class="overview">${bio()}${research()}${newsBlock()}</div>`;
   const middle=overview+publications();
   host.innerHTML=`<div id="home"></div>${header()}<main id="main">
     <div class="wrap body-grid">${hero()}<div>${middle}${historyBlock()}</div>${funding()}</div>
