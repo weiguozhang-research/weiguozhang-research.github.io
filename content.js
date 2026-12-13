@@ -9,8 +9,8 @@ const profile = {
   "university": "The University of Sydney",
   "city": "Sydney, Australia",
   "about": [
-    "I’m a third-year PhD candidate at the University of Sydney, affiliated with the School of Biomedical Engineering, Faculty of Engineering, and the Brain and Mind Centre. Under the supervision of <strong>A/Prof Andre Kyme</strong> and <strong>Prof Alistair McEwan</strong>, my PhD research focuses on real-time head motion tracking and prospective motion correction in brain MRI, with the aim of improving image quality and enabling awake MRI examinations for children with cerebral palsy.",
-    "Prior to my PhD, I obtained a master’s degree in Medical Robotics and Image Guided Intervention from <strong>Imperial College London</strong>, where I conducted research on mixed reality for surgical guidance at the Hamlyn Centre. I also hold a master’s degree in Biomedical Engineering from Southeast University and a bachelor’s degree in Bioengineering from <strong>Nanjing Agricultural University</strong>.",
+    "I’m a third-year PhD candidate at the <strong>University of Sydney</strong>, affiliated with the School of Biomedical Engineering, Faculty of Engineering, and the Brain and Mind Centre. Under the supervision of <strong>A/Prof Andre Kyme</strong> and <strong>Prof Alistair McEwan</strong>, my PhD research focuses on real-time head motion tracking and prospective motion correction in brain MRI, with the aim of improving image quality and enabling awake MRI examinations for children with cerebral palsy.",
+    "Prior to my PhD, I obtained a master’s degree in Medical Robotics and Image Guided Intervention from <strong>Imperial College London</strong>, where I had the opportunity to work on mixed reality for surgical guidance at the Hamlyn Centre under the supervision of <strong>Dr Stamatia (Matina) Giannarou</strong>. I also hold a master’s degree in Biomedical Engineering from <strong>Southeast University</strong> and a bachelor’s degree in Bioengineering from <strong>Nanjing Agricultural University</strong>.",
     "My broader research interests lie at the intersection of artificial intelligence, medical imaging, image-guided interventions, digital medicine, and neurotechnology."
   ],
   "news": [
@@ -20,7 +20,7 @@ const profile = {
     },
     {
       "date": "2026-05-15",
-      "text": "My PhD project has been awarded AUD 15,000 in research funding through the James N. Kirby Small Grant."
+      "text": "My PhD project has been awarded AUD 15,000 in research funding through the James N. Kirby Foundation Small Grant."
     },
     {
       "date": "2026-06-11",
