@@ -11,7 +11,7 @@ const profile = {
   about: [
     "I’m a third-year PhD candidate at the University of Sydney, affiliated with the School of Biomedical Engineering, Faculty of Engineering, and the Brain and Mind Centre, under the supervision of <strong>A/Prof Andre Kyme and Prof Alistair McEwan</strong>.",
     "My PhD research focuses on real-time head motion tracking and prospective motion correction in brain MRI, with the aim of improving image quality and enabling awake MRI examinations for children with cerebral palsy.",
-    "My broader research interests lie at the intersection of artificial intelligence, computer vision, medical imaging, and digital medicine. I am particularly interested in medical image computing, computational imaging, multimodal foundation models, and image-guided interventions, as well as emerging biomedical technologies such as digital twins and brain–computer interfaces."
+    "My broader research interests lie at the intersection of artificial intelligence, medical imaging, image-guided interventions, digital medicine, and neurotechnology."
   ],
   interests: [
     {icon:"Cpu", title:"Artificial Intelligence in Medicine",
