@@ -28,8 +28,7 @@ function identity() {
   return `<div class="identity">
     <h1>${profile.name}</h1>
     <p class="role">${profile.role}</p>
-    <p class="affiliation">${profile.school}<br>${profile.faculty}<br>${profile.university}</p>
-    <p class="centre"><span>Research affiliation</span>${profile.centre}</p>
+    <p class="affiliation">${profile.school}<br>${profile.faculty}<br>${profile.centre}<br>${profile.university}</p>
   </div>`;
 }
 function actions(){
@@ -77,11 +76,16 @@ function paperRows(){
       <div class="citation">
         <h3>${p.title}</h3>
         <p class="authors">${p.authors.replace('Weiguo Zhang','<b>Weiguo Zhang</b>')}</p>
-        <p class="venue">${outlet}${p.note?` <span class="note ${p.accepted?'accepted':''}">${p.note}</span>`:''}</p>
-      </div>
-      <div class="paper-tools">
-        ${p.doi?`<a href="https://doi.org/${p.doi}" target="_blank" rel="noopener noreferrer" aria-label="DOI ${p.doi}">${icon('Link',15)} DOI</a>`:''}
-        <button data-cite="${p.key}" aria-haspopup="dialog">${icon('Quote',15)} Cite</button>
+        <div class="publication-meta">
+          <div class="venue-line">
+            <p class="venue">${outlet}</p>
+            <div class="paper-tools">
+              ${p.doi?`<a href="https://doi.org/${p.doi}" target="_blank" rel="noopener noreferrer" aria-label="DOI ${p.doi}">${icon('Link',15)} DOI</a>`:''}
+              <button data-cite="${p.key}" aria-haspopup="dialog">${icon('Quote',15)} Cite</button>
+            </div>
+          </div>
+          ${p.note?`<span class="note ${p.accepted?'accepted':''}">${p.note}</span>`:''}
+        </div>
       </div></article>`;
   }).join('');
 }
@@ -94,26 +98,44 @@ function historyBlock(){
     <div class="track"><div><h3>${icon('GraduationCap',23)}Education</h3>${items('education')}</div>
     <div><h3>${icon('BriefcaseBusiness',21)}Appointments</h3>${items('positions')}</div></div>
     </section>
-    <section class="history" id="teaching"><h2>Teaching</h2>${items('teaching')}</section>
-    <section class="history" id="funding"><h2>Selected funding &amp; awards</h2>
-      <ul>${profile.funding.map(([date,award,value])=>`<li>
-        <span class="dates">${date}</span>
-        <h3>${award}</h3>
-        ${value?`<span class="amount">${value}</span>`:''}</li>`).join('')}
-      </ul>
-    </section>`;
+    <section class="history" id="teaching"><h2>Teaching</h2>${items('teaching')}</section>`;
+}
+function funding(){
+  return `<section class="history" id="funding"><h2>Selected funding &amp; awards</h2>
+    <ul>${profile.funding.map(([date,award,value,shortName],i)=>`<li>
+      <span class="dates">${date}</span>
+      <h3><span>${award}</span><button hidden data-award="${i}" aria-haspopup="dialog" aria-label="View details for ${award}">${shortName||'Award details'}</button></h3>
+      ${value?`<span class="amount">${value}</span>`:''}</li>`).join('')}
+    </ul>
+  </section>`;
+}
+// Prefer the exact name. Only offer a shorter, tappable label if it cannot fit.
+const awardSizes=new ResizeObserver(entries=>{
+  for(const {target} of entries){
+    const [name,button]=target.children;
+    name.hidden=false;
+    const fits=name.scrollWidth<=name.clientWidth;
+    name.hidden=!fits;
+    button.hidden=fits;
+  }
+});
+function showAward(index){
+  const [date,award,value]=profile.funding[index];
+  showDialog('Funding &amp; awards',`<h3>${award}</h3><p>${date}${value?' · '+value:''}</p>`,'award-box');
 }
 function render(){
+  awardSizes.disconnect();
   const overview=`<div class="overview">${bio()}${research()}</div>`;
   const middle=overview+publications();
   host.innerHTML=`<div id="home"></div>${header()}<main id="main">
-    <div class="wrap body-grid">${hero()}<div>${middle}${historyBlock()}</div></div>
+    <div class="wrap body-grid">${hero()}<div>${middle}${historyBlock()}</div>${funding()}</div>
     </main>
     <footer><div class="wrap foot">
       <a class="brand" href="#home">${logo(39)}${profile.name}</a>
       <a href="mailto:${profile.email}">${icon('Mail',17)} ${profile.email}</a>
     </div></footer>
     <dialog aria-labelledby="dialog-title"></dialog>`;
+  host.querySelectorAll('#funding h3').forEach(el=>awardSizes.observe(el));
   paperRows();
   activeSection();
 }
@@ -186,6 +208,7 @@ host.addEventListener('click',e=>{
     document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',x===b));
     paperRows();return;
   }
+  if(b.dataset.award!==undefined){showAward(b.dataset.award);return;}
   if(b.dataset.cite){cite(b.dataset.cite);return;}
   switch(b.dataset.action){
     case 'close':modal().close();break;

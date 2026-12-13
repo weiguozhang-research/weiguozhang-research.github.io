@@ -37,14 +37,15 @@ const profile = {
     ["Spring 2017","Teaching Assistant, Health Informatics","Undergraduate course, Southeast University"],
     ["Autumn 2016","Teaching Assistant, Foundation of Nano-Biology & Medicine","Postgraduate course, Southeast University"]
   ],
+  // Date, full title, value and short label for narrow screens.
   funding: [
-    ["Jun 2026","Additional funding from the Cerebral Palsy Alliance (CPA) Research Foundation","A$11,600"],
-    ["May 2026","James N. Kirby Foundation Small Grant","A$15,000"],
-    ["Dec 2025","Brain Australia Grant-in-Aid of Medical Research","A$20,000"],
-    ["Jul 2024","University of Sydney Postgraduate Research Scholarship in Motion-Compensated Neuroimaging","RTP level"],
-    ["Dec 2023","Cerebral Palsy Alliance Research Foundation PhD Research Grant","A$105,000"],
-    ["Oct 2021","Imperial College London Postgraduate Entrance Scholarship","£9,000"],
-    ["Nov 2018","Southeast University First-Class Academic Scholarship for Graduate Students"]
+    ["Jun 2026","Additional funding from the Cerebral Palsy Alliance (CPA) Research Foundation","A$11,600","CPA funding"],
+    ["May 2026","James N. Kirby Foundation Small Grant","A$15,000","Kirby Small Grant"],
+    ["Dec 2025","Brain Australia Grant-in-Aid of Medical Research","A$20,000","Brain Australia Grant"],
+    ["Jul 2024","University of Sydney Postgraduate Research Scholarship in Motion-Compensated Neuroimaging","RTP level","USyd Scholarship"],
+    ["Dec 2023","Cerebral Palsy Alliance Research Foundation PhD Research Grant","A$105,000","CPA PhD Grant"],
+    ["Oct 2021","Imperial College London Postgraduate Entrance Scholarship","£9,000","Imperial Scholarship"],
+    ["Nov 2018","Southeast University First-Class Academic Scholarship for Graduate Students",null,"SEU Academic Scholarship"]
   ]
 };
 
