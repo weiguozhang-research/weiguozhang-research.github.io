@@ -13,6 +13,9 @@ const profile = {
     "My PhD research focuses on real-time head motion tracking and prospective motion correction in brain MRI, with the aim of improving image quality and enabling awake MRI examinations for children with cerebral palsy.",
     "My broader research interests lie at the intersection of artificial intelligence, medical imaging, image-guided interventions, digital medicine, and neurotechnology."
   ],
+  news: [
+    {date:"2026-11-30", text:"Our paper, **Motion Artifact Compensation in MRI for Paediatric Neurodevelopmental Studies: A Systematic Review**, was accepted for publication in *npj Digital Medicine*."}
+  ],
   interests: [
     {icon:"Cpu", title:"Artificial Intelligence in Medicine",
      summary:"Machine Learning, Computer Vision, Foundation Models (LLMs, VLMs, and Multimodal Models), and World Models."},

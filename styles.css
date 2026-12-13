@@ -72,6 +72,16 @@ nav,.tools,.location,.btn,.filters,.paper-tools,.venue,.note,.year,.dates,.amoun
 .photo{position:relative;flex:none;display:block;border-radius:50%;width:clamp(108px,10.6vw,146px);aspect-ratio:1;overflow:hidden;background:var(--surface)}
 .portrait{width:100%;height:100%;object-fit:cover;object-position:center 23%}
 .prose .photo{margin-top:4px}
+#news{margin-top:30px;container-type:inline-size}
+#news ul{margin-top:14px}
+#news li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;align-items:baseline}
+#news li+li{margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}
+#news time{color:var(--accent);font-size:var(--detail-size);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+#news p{overflow-wrap:anywhere;text-wrap:pretty;line-height:1.7}
+@container (max-width:37rem){
+  #news li{display:block}
+  #news time{display:block;margin-bottom:4px}
+}
 .topics{margin-top:9px}
 .topics li{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:16px;padding:16px 0;line-height:1.55;text-wrap:pretty}
 .topics li+li{border-top:1px solid var(--line)}

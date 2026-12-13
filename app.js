@@ -4,7 +4,7 @@ function logo(width=46) {
   return `<img class="mark" alt="" src="mark-wz.svg" width="${width}" height="${Math.round(width*.81)}">`;
 }
 const icon = (name, size=20) => `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyphs[name]}</svg>`;
-const labels = {about:'About', research:'Research', publications:'Publications', experience:'Experience', teaching:'Teaching', funding:'Funding'};
+const labels = {about:'About', news:'News', research:'Research', publications:'Publications', experience:'Experience', teaching:'Teaching', funding:'Funding'};
 const filters = {all:'All', journal:'Journals', conference:'Conferences', preprint:'Preprints', submitted:'Submitted'};
 let filter='all';
 
@@ -14,7 +14,7 @@ function header() {
     <header><div class="wrap top">
       <a class="brand" href="#home">${logo()}${profile.name}</a>
       <nav aria-label="Sections" id="nav">
-        ${order.map(key=>`<a href="#${key}">${labels[key]}</a>`).join('')}
+        ${order.filter(key=>key!=='news'||profile.news?.length).map(key=>`<a href="#${key}">${labels[key]}</a>`).join('')}
       </nav>
       <div class="tools">
         <button class="burger" data-action="menu" aria-controls="nav" aria-label="Menu" aria-expanded="false">${icon('Menu',23)}</button>
@@ -45,6 +45,21 @@ function bio() {
     <h2>About me</h2>
     <div class="prose">
     <div>${profile.about.map(p=>`<p>${p}</p>`).join('')}</div></div>
+  </section>`;
+}
+function newsBlock(){
+  if(!profile.news?.length)return '';
+  const format=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  const items=profile.news.map((item,index)=>({...item,index})).sort((a,b)=>b.date.localeCompare(a.date));
+  return `<section id="news" aria-labelledby="news-heading">
+    <h2 id="news-heading">News</h2>
+    <ul>${items.map(({date,text,index})=>{
+      const when=new Date(date+'T00:00:00Z');
+      const time=Number.isNaN(when.valueOf())?'':`<time datetime="${date}">${format.format(when)}</time>`;
+      const body=text.replace(/\*\*([^*]+)\*\*|\*([^*]+)\*/g,(_,strong,em)=>
+        strong?`<strong>${strong}</strong>`:`<em>${em}</em>`);
+      return `<li data-news-index="${index}">${time}<p>${body}</p></li>`;
+    }).join('')}</ul>
   </section>`;
 }
 function research(){
@@ -125,7 +140,7 @@ function showAward(index){
 }
 function render(){
   awardSizes.disconnect();
-  const overview=`<div class="overview">${bio()}${research()}</div>`;
+  const overview=`<div class="overview">${bio()}${newsBlock()}${research()}</div>`;
   const middle=overview+publications();
   host.innerHTML=`<div id="home"></div>${header()}<main id="main">
     <div class="wrap body-grid">${hero()}<div>${middle}${historyBlock()}</div>${funding()}</div>
@@ -225,6 +240,6 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 window.addEventListener('scroll',activeSection,{passive:true});
 render();
 if(location.hash==='#awards') location.replace('#funding');
-if(Object.keys(labels).some(id=>'#'+id===location.hash)){
+if(Object.keys(labels).some(id=>'#'+id===location.hash)&&document.getElementById(location.hash.slice(1))){
   document.querySelector(location.hash).scrollIntoView({behavior:'instant'});
 }
