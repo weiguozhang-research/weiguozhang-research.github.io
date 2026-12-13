@@ -14,12 +14,12 @@ const profile = {
     "My broader research interests lie at the intersection of artificial intelligence, computer vision, medical imaging, and digital medicine. I am particularly interested in medical image computing, computational imaging, multimodal foundation models, and image-guided interventions, as well as emerging biomedical technologies such as digital twins and brain–computer interfaces."
   ],
   interests: [
-    {icon:"Cpu", title:"Artificial Intelligence",
-     summary:"Computer Vision, Multimodal Learning, Vision-Language Models, and Foundation Models."},
-    {icon:"Layers", title:"Medical Imaging",
-     summary:"Medical Image Computing, Computational Imaging, and Image-Guided Interventions."},
-    {icon:"Brain", title:"Emerging Biomedical Technologies",
-     summary:"Digital Medicine, Digital Twins, and Brain–Computer Interfaces."}
+    {icon:"Cpu", title:"Artificial Intelligence in Medicine",
+     summary:"Machine Learning, Computer Vision, Foundation Models (LLMs, VLMs, and Multimodal Models), and World Models."},
+    {icon:"Layers", title:"Medical Imaging and Interventions",
+     summary:"Medical Image Computing, Computational Imaging, Image-Guided Interventions, Medical Robotics, and Medical Augmented Reality."},
+    {icon:"Brain", title:"Digital Medicine and Neurotechnology",
+     summary:"Digital Twins, Brain–Computer Interfaces, and Intelligent Biomedical Systems."}
   ],
   education: [
     ["2025–Present","PhD in Biomedical Engineering","The University of Sydney"],
