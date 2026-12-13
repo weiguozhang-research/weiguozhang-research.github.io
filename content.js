@@ -9,8 +9,8 @@ const profile = {
   "university": "The University of Sydney",
   "city": "Sydney, Australia",
   "about": [
-    "I’m a third-year PhD candidate at the University of Sydney, affiliated with the School of Biomedical Engineering, Faculty of Engineering, and the Brain and Mind Centre, under the supervision of <strong>A/Prof Andre Kyme and Prof Alistair McEwan</strong>.",
-    "My PhD research focuses on real-time head motion tracking and prospective motion correction in brain MRI, with the aim of improving image quality and enabling awake MRI examinations for children with cerebral palsy.",
+    "I’m a third-year PhD candidate at the University of Sydney, affiliated with the School of Biomedical Engineering, Faculty of Engineering, and the Brain and Mind Centre. Under the supervision of <strong>A/Prof Andre Kyme</strong> and <strong>Prof Alistair McEwan</strong>, my PhD research focuses on real-time head motion tracking and prospective motion correction in brain MRI, with the aim of improving image quality and enabling awake MRI examinations for children with cerebral palsy.",
+    "Prior to my PhD, I obtained a master’s degree in Medical Robotics and Image Guided Intervention from <strong>Imperial College London</strong>, where I conducted research on mixed reality for surgical guidance at the Hamlyn Centre. I also hold a master’s degree in Biomedical Engineering from Southeast University and a bachelor’s degree in Bioengineering from <strong>Nanjing Agricultural University</strong>.",
     "My broader research interests lie at the intersection of artificial intelligence, medical imaging, image-guided interventions, digital medicine, and neurotechnology."
   ],
   "news": [
