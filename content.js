@@ -15,6 +15,10 @@ const profile = {
   ],
   "news": [
     {
+      "date": "2026-01-01",
+      "text": "I have been appointed as an **Assistant Research Fellow** in the Department of Neurosurgery at Qilu Hospital of Shandong University, with a research focus on computational methods in medical informatics."
+    },
+    {
       "date": "2025-12-11",
       "text": "My PhD project has been awarded AUD 20,000 in research funding through the **Brain Australia**."
     },
