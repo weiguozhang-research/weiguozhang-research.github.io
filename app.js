@@ -47,20 +47,45 @@ function bio() {
     <div>${profile.about.map(p=>`<p>${p}</p>`).join('')}</div></div>
   </section>`;
 }
-function newsBlock(){
-  if(!profile.news?.length)return '';
-  const format=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-  const items=profile.news.map((item,index)=>({...item,index})).sort((a,b)=>b.date.localeCompare(a.date));
-  return `<section id="news" aria-labelledby="news-heading">
-    <h2 id="news-heading">News</h2>
-    <ul>${items.map(({date,text,index})=>{
-      const when=new Date(date+'T00:00:00Z');
-      const time=Number.isNaN(when.valueOf())?'':`<time datetime="${date}">${format.format(when)}</time>`;
-      const body=text.replace(/\*\*([^*]+)\*\*|\*([^*]+)\*/g,(_,strong,em)=>
-        strong?`<strong>${strong}</strong>`:`<em>${em}</em>`);
-      return `<li data-news-index="${index}">${time}<p>${body}</p></li>`;
-    }).join('')}</ul>
+function newsBlock(archive=false){
+  const items=(profile.news||[]).map((item,index)=>({...item,index})).sort((a,b)=>b.date.localeCompare(a.date));
+  if(!items.length&&!archive)return '';
+  const format=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:archive?undefined:'numeric',timeZone:'UTC'});
+  const row=({date,text,index})=>{
+    const when=new Date(date+'T00:00:00Z');
+    const time=Number.isNaN(when.valueOf())?'':`<time datetime="${date}">${format.format(when)}</time>`;
+    const body=text.replace(/\*\*([^*]+)\*\*|\*([^*]+)\*/g,(_,strong,em)=>
+      strong?`<strong>${strong}</strong>`:`<em>${em}</em>`);
+    return `<li data-news-index="${index}">${time}<p>${body}</p></li>`;
+  };
+  if(!archive){
+    return `<section id="news" aria-labelledby="news-heading">
+      <div class="news-heading"><h2 id="news-heading">News</h2>
+        <a class="news-all" href="news.html" aria-label="View all news">View all</a>
+      </div>
+      <ul>${items.slice(0,3).map(row).join('')}</ul>
+    </section>`;
+  }
+  const years=new Map();
+  for(const item of items){
+    const year=item.date.slice(0,4);
+    if(!years.has(year))years.set(year,[]);
+    years.get(year).push(row(item));
+  }
+  const groups=Array.from(years,([year,rows])=>`<section class="news-year">
+    <h2>${year||'Undated'}</h2><ul>${rows.join('')}</ul>
+  </section>`).join('');
+  return `<section id="news" class="news-archive" aria-labelledby="news-heading">
+    <h1 id="news-heading">News archive</h1>
+    ${groups||'<p>No news yet.</p>'}
   </section>`;
+}
+function renderNewsArchive(){
+  host.innerHTML=`<header><div class="wrap top archive-top">
+    <a class="brand" href="index.html">${logo()}${profile.name}</a>
+    <a class="news-back" href="index.html#news">Back to homepage</a>
+  </div></header>
+  <main class="wrap archive-main">${newsBlock(true)}</main>`;
 }
 function research(){
   return `<section id="research" class="research"><h2>Research Interests</h2>
@@ -138,8 +163,9 @@ function showAward(index){
   const [date,award,value]=profile.funding[index];
   showDialog('Funding &amp; awards',`<h3>${award}</h3><p>${date}${value?' · '+value:''}</p>`,'award-box');
 }
-function render(){
+function render(archive=false){
   awardSizes.disconnect();
+  if(archive){renderNewsArchive();return;}
   const overview=`<div class="overview">${bio()}${research()}${newsBlock()}</div>`;
   const middle=overview+publications();
   host.innerHTML=`<div id="home"></div>${header()}<main id="main">
@@ -195,13 +221,15 @@ async function copyCitation(btn){
   btn.innerHTML=ok?icon('Check',17)+'Copied':'Select and copy text';
 }
 function closeMenu(){
-  document.querySelector('header').classList.remove('open');
   const toggle=document.querySelector('.burger');
+  if(!toggle)return;
+  document.querySelector('header').classList.remove('open');
   toggle.setAttribute('aria-expanded','false');
   toggle.innerHTML=icon('Menu',23);
 }
 function activeSection(){
   const links=[...document.querySelectorAll('nav a')];
+  if(!links.length)return;
   let chosen=links[0];
   const cut=Math.min(innerHeight*.36,230);
   for(const link of links){
@@ -238,7 +266,7 @@ host.addEventListener('click',e=>{
 });
 window.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 window.addEventListener('scroll',activeSection,{passive:true});
-render();
+render(document.body.dataset.page==='news');
 if(location.hash==='#awards') location.replace('#funding');
 if(Object.keys(labels).some(id=>'#'+id===location.hash)&&document.getElementById(location.hash.slice(1))){
   document.querySelector(location.hash).scrollIntoView({behavior:'instant'});
