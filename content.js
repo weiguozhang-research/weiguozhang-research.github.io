@@ -52,6 +52,11 @@ const profile = {
       "summary": "Digital Twins, Brain–Computer Interfaces, and Intelligent Biomedical Systems."
     }
   ],
+  "focus": "My current research focuses on **prospective motion correction in MRI and its clinical translation**, **medical vision–language models (VLMs)**, and **medical image computing**, particularly image reconstruction and denoising.",
+  "collaboration": {
+    "enabled": true,
+    "text": "If you are interested in collaborating on any of the above research topics, please feel free to **get in touch**."
+  },
   "education": [
     [
       "2025–Present",

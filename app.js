@@ -38,13 +38,40 @@ function actions(){
 }
 function hero(){
   const locationText=`<p class="location">${icon('MapPin',17)} ${profile.city}</p>`;
-  return `<aside><div class="sticky">${portrait()}${identity()}<div class="contact">${locationText}${actions()}</div></div></aside>`;
+  return `<aside><div class="sticky">${portrait()}${identity()}<div class="contact">${locationText}${actions()}${collaborationStatus()}</div></div></aside>`;
 }
 function bio() {
   return `<section class="bio" id="about">
     <h2>About me</h2>
     <div class="prose">
     <div>${profile.about.map(p=>`<p>${p}</p>`).join('')}</div></div>
+  </section>`;
+}
+function currentFocus(){
+  const text=profile.focus?.trim();
+  if(!text)return '';
+  const content=text.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  return `<section id="focus" class="research-note" aria-labelledby="focus-title">
+    <h2 id="focus-title">Current Research Focus</h2>
+    <p>${content}</p>
+  </section>`;
+}
+function isOpenToCollaboration(){
+  return profile.collaboration?.enabled && profile.collaboration.text?.trim();
+}
+function collaborationStatus(){
+  if(!isOpenToCollaboration())return '';
+  return '<a class="collaboration-status" href="#collaboration">Open to Collaboration</a>';
+}
+function collaboration(){
+  if(!isOpenToCollaboration())return '';
+  const text=profile.collaboration.text.trim();
+  const mail=label=>`<a class="contact-link" href="mailto:${profile.email}">${label}</a>`;
+  const linked=text.replace(/\*\*([^*]+)\*\*/,(_,label)=>mail(label));
+  const content=linked===text?text+' '+mail(profile.email):linked;
+  return `<section id="collaboration" class="research-note" aria-labelledby="invitation-title">
+    <h2 id="invitation-title">Open to Collaboration</h2>
+    <p>${content}</p>
   </section>`;
 }
 function newsBlock(archive=false){
@@ -166,7 +193,7 @@ function showAward(index){
 function render(archive=false){
   awardSizes.disconnect();
   if(archive){renderNewsArchive();return;}
-  const overview=`<div class="overview">${bio()}${research()}${newsBlock()}</div>`;
+  const overview=`<div class="overview">${bio()}${research()}${currentFocus()}${collaboration()}${newsBlock()}</div>`;
   const middle=overview+publications();
   host.innerHTML=`<div id="home"></div>${header()}<main id="main">
     <div class="wrap body-grid">${hero()}<div>${middle}${historyBlock()}</div>${funding()}</div>
@@ -268,6 +295,6 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 window.addEventListener('scroll',activeSection,{passive:true});
 render(document.body.dataset.page==='news');
 if(location.hash==='#awards') location.replace('#funding');
-if(Object.keys(labels).some(id=>'#'+id===location.hash)&&document.getElementById(location.hash.slice(1))){
+if([...Object.keys(labels),'focus','collaboration'].some(id=>'#'+id===location.hash)&&document.getElementById(location.hash.slice(1))){
   document.querySelector(location.hash).scrollIntoView({behavior:'instant'});
 }

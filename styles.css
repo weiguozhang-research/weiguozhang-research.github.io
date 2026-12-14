@@ -368,3 +368,17 @@ textarea{width:100%;margin-block:19px 14px;resize:vertical;font:var(--detail-siz
   .archive-top .news-back{flex-shrink:0}
 }
 @media(pointer:coarse){.news-all,.news-back{min-height:44px}}
+
+/* Research and collaboration */
+.research-note{margin-top:30px;overflow-wrap:anywhere}
+.research-note p{margin-top:14px;line-height:1.7;text-wrap:pretty}
+.contact-link{display:inline-block;max-width:100%;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:.19em;text-decoration-thickness:1px;white-space:normal}
+.contact-link:hover{color:var(--dark)}
+.collaboration-status{display:inline-flex;align-items:center;gap:11px;min-height:32px;color:var(--body);font-size:var(--detail-size);font-weight:500;line-height:1.45}
+.collaboration-status::before{content:"";display:block;flex:none;width:8px;height:8px;border-radius:50%;margin-left:4px;background:#38815d;box-shadow:0 0 0 3px rgba(56,129,93,.1)}
+.collaboration-status:hover{color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:760px){
+  .view-B .collaboration-status{flex-basis:100%}
+  .research-note{margin-top:28px}
+}
+@media(pointer:coarse){.collaboration-status{min-height:40px}}
