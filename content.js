@@ -24,7 +24,7 @@ const profile = {
     },
     {
       "date": "2026-06-11",
-      "text": "The **Cerebral Palsy Research Foundation** has approved our request for an additional AUD 11,600 in research funding."
+      "text": "The **Cerebral Palsy Alliance Research Foundation** has approved our request for an additional AUD 11,600 in research funding."
     },
     {
       "date": "2026-06-29",
