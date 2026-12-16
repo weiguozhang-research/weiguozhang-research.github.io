@@ -69,7 +69,7 @@ const profile = {
     ],
     [
       "2021–2022",
-      "Master’s in Medical Robotics and Image Guided Intervention",
+      "MRes in Medical Robotics and Image Guided Intervention",
       "Imperial College London"
     ],
     [
